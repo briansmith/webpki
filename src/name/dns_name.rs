@@ -31,13 +31,10 @@ use alloc::string::String;
 /// depend on the specific circumstances in which the comparison is done.
 ///
 /// [RFC 5280 Section 7.2]: https://tools.ietf.org/html/rfc5280#section-7.2
-///
-/// Requires the `alloc` feature.
 #[cfg(feature = "alloc")]
 #[derive(Clone, Debug, Eq, PartialEq, Hash)]
 pub struct DnsName(String);
 
-/// Requires the `alloc` feature.
 #[cfg(feature = "alloc")]
 impl DnsName {
     /// Returns a `DnsNameRef` that refers to this `DnsName`.
@@ -46,7 +43,6 @@ impl DnsName {
     }
 }
 
-/// Requires the `alloc` feature.
 #[cfg(feature = "alloc")]
 impl AsRef<str> for DnsName {
     fn as_ref(&self) -> &str {
@@ -54,7 +50,6 @@ impl AsRef<str> for DnsName {
     }
 }
 
-/// Requires the `alloc` feature.
 // Deprecated
 #[cfg(feature = "alloc")]
 impl From<DnsNameRef<'_>> for DnsName {
